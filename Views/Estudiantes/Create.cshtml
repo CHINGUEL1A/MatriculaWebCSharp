@@ -1,0 +1,11 @@
+@model Estudiante
+@{ ViewData["Title"] = "Nuevo estudiante"; }
+<div class="form-wrap"><span class="eyebrow">REGISTRO</span><h2>Nuevo estudiante</h2><p class="text-muted">Completa los datos para registrar al estudiante.</p>
+<form asp-action="Create" method="post"><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="Dni" class="form-label"></label><input asp-for="Dni" class="form-control" placeholder="8 dígitos"/><span asp-validation-for="Dni" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="NombreCompleto" class="form-label"></label><input asp-for="NombreCompleto" class="form-control"/><span asp-validation-for="NombreCompleto" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Correo" class="form-label"></label><input asp-for="Correo" class="form-control"/><span asp-validation-for="Correo" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Telefono" class="form-label"></label><input asp-for="Telefono" class="form-control"/><span asp-validation-for="Telefono" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Ciclo" class="form-label"></label><select asp-for="Ciclo" class="form-select">@for(int i=1;i<=10;i++){<option value="@i">@i</option>}</select><span asp-validation-for="Ciclo" class="text-danger"></span></div>
+
+<div class="d-flex gap-2"><button class="btn btn-primary">Guardar estudiante</button><a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a></div></form></div>

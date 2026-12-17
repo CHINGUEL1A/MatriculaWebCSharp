@@ -1,0 +1,4 @@
+@model Estudiante
+@{ ViewData["Title"] = "Eliminar estudiante"; }
+<div class="form-wrap"><span class="eyebrow">CONFIRMACIÓN</span><h2>Eliminar estudiante</h2><p>¿Seguro que deseas eliminar a <strong>@Model.NombreCompleto</strong> (DNI @Model.Dni)? Sus matrículas también se eliminarán.</p>
+<form asp-action="Delete" method="post"><input type="hidden" asp-for="Id"/><button class="btn btn-danger">Sí, eliminar</button> <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a></form></div>

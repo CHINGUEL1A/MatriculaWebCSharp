@@ -1,0 +1,8 @@
+@model IEnumerable<Estudiante>
+@{ ViewData["Title"] = "Estudiantes"; }
+<div class="section-heading"><div><span class="eyebrow">DIRECTORIO</span><h2>Estudiantes</h2><p class="text-muted">Registra y administra la información académica.</p></div><a class="btn btn-primary" asp-action="Create">+ Nuevo estudiante</a></div>
+<form class="searchbar mb-3" method="get"><input name="buscar" class="form-control" placeholder="Buscar por DNI o nombre..." value="@Context.Request.Query["buscar"]"><button class="btn btn-dark">Buscar</button></form>
+<div class="panel table-responsive"><table class="table align-middle mb-0"><thead><tr><th>DNI</th><th>Estudiante</th><th>Correo</th><th>Ciclo</th><th></th></tr></thead><tbody>
+@foreach(var e in Model){<tr><td>@e.Dni</td><td class="fw-semibold">@e.NombreCompleto</td><td>@e.Correo</td><td><span class="pill">Ciclo @e.Ciclo</span></td><td class="text-end"><a asp-action="Edit" asp-route-id="@e.Id">Editar</a> <span class="text-muted">·</span> <a class="text-danger" asp-action="Delete" asp-route-id="@e.Id">Eliminar</a></td></tr>}
+@if(!Model.Any()){<tr><td colspan="5" class="text-center text-muted py-4">No hay estudiantes registrados.</td></tr>}
+</tbody></table></div>

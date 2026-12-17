@@ -1,0 +1,16 @@
+@{ ViewData["Title"] = "Panel principal"; }
+<section class="hero mb-4">
+ <div><span class="eyebrow">SISTEMA ACADÉMICO</span><h1>Gestión de matrículas<br><span>simple y ordenada.</span></h1>
+ <p>Administra estudiantes, cursos y matrículas desde un solo lugar.</p>
+ <a class="btn btn-light btn-lg" asp-controller="Matriculas" asp-action="Create">Registrar matrícula <span aria-hidden="true">→</span></a></div>
+ <div class="hero-mark">C#</div>
+</section>
+<div class="row g-3 mb-4">
+ <div class="col-md-4"><div class="stat-card"><div class="stat-icon">01</div><p>Estudiantes</p><h2>@ViewBag.Estudiantes</h2><a asp-controller="Estudiantes" asp-action="Index">Ver estudiantes →</a></div></div>
+ <div class="col-md-4"><div class="stat-card"><div class="stat-icon">02</div><p>Cursos disponibles</p><h2>@ViewBag.Cursos</h2><a asp-controller="Cursos" asp-action="Index">Ver cursos →</a></div></div>
+ <div class="col-md-4"><div class="stat-card"><div class="stat-icon">03</div><p>Matrículas registradas</p><h2>@ViewBag.Matriculas</h2><a asp-controller="Matriculas" asp-action="Index">Ver matrículas →</a></div></div>
+</div>
+<div class="section-heading"><div><span class="eyebrow">ACTIVIDAD</span><h3>Últimas matrículas</h3></div><a asp-controller="Matriculas" asp-action="Index">Ver todas</a></div>
+<div class="table-responsive panel"><table class="table align-middle mb-0"><thead><tr><th>Estudiante</th><th>Curso</th><th>Fecha</th></tr></thead><tbody>
+@if (((IEnumerable<dynamic>)ViewBag.Ultimas).Any()) { foreach (var item in (IEnumerable<dynamic>)ViewBag.Ultimas) { <tr><td class="fw-semibold">@item.Estudiante</td><td>@item.Curso</td><td>@item.Fecha.ToString("dd/MM/yyyy HH:mm")</td></tr> } } else { <tr><td colspan="3" class="text-center text-muted py-4">Todavía no hay matrículas registradas.</td></tr> }
+</tbody></table></div>

@@ -1,0 +1,9 @@
+@model Curso
+@{ ViewData["Title"] = "Nuevo curso"; }
+<div class="form-wrap"><span class="eyebrow">OFERTA ACADÉMICA</span><h2>Crear curso</h2>
+<form asp-action="Create" method="post"><div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="Codigo" class="form-label"></label><input asp-for="Codigo" class="form-control"/><span asp-validation-for="Codigo" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Nombre" class="form-label"></label><input asp-for="Nombre" class="form-control"/><span asp-validation-for="Nombre" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Creditos" class="form-label"></label><input asp-for="Creditos" class="form-control" type="number"/><span asp-validation-for="Creditos" class="text-danger"></span></div>
+<div class="mb-3"><label asp-for="Vacantes" class="form-label"></label><input asp-for="Vacantes" class="form-control" type="number"/><span asp-validation-for="Vacantes" class="text-danger"></span></div>
+<button class="btn btn-primary">Guardar curso</button> <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a></form></div>

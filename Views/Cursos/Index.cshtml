@@ -1,0 +1,5 @@
+@model IEnumerable<Curso>
+@{ ViewData["Title"] = "Cursos"; }
+<div class="section-heading"><div><span class="eyebrow">OFERTA ACADÉMICA</span><h2>Cursos</h2><p class="text-muted">Consulta los cursos y sus vacantes.</p></div><a class="btn btn-primary" asp-action="Create">+ Nuevo curso</a></div>
+<div class="row g-3">@foreach(var c in Model){<div class="col-md-6 col-lg-4"><div class="course-card"><span class="pill">@c.Codigo</span><h4 class="mt-3">@c.Nombre</h4><p class="text-muted">@c.Creditos créditos académicos</p><div class="d-flex justify-content-between"><span>Vacantes ocupadas</span><strong>@c.Matriculas.Count / @c.Vacantes</strong></div><div class="progress mt-2"><div class="progress-bar" style="width:@(Math.Min(100, c.Matriculas.Count * 100 / c.Vacantes))%"></div></div></div></div>}</div>
+@if(!Model.Any()){<div class="panel p-4 text-muted">No hay cursos registrados.</div>}

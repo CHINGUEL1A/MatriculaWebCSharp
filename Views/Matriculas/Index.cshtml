@@ -1,0 +1,8 @@
+@model IEnumerable<Matricula>
+@{ ViewData["Title"] = "Matrículas"; }
+<div class="section-heading"><div><span class="eyebrow">REGISTRO ACADÉMICO</span><h2>Matrículas</h2><p class="text-muted">Historial de estudiantes matriculados por curso.</p></div><a class="btn btn-primary" asp-action="Create">+ Registrar matrícula</a></div>
+<form class="searchbar mb-3" method="get"><input name="buscar" class="form-control" placeholder="Buscar por DNI o estudiante..." value="@Context.Request.Query["buscar"]"><button class="btn btn-dark">Buscar</button></form>
+<div class="panel table-responsive"><table class="table align-middle mb-0"><thead><tr><th>Estudiante</th><th>DNI</th><th>Curso</th><th>Fecha</th><th>Estado</th></tr></thead><tbody>
+@foreach(var m in Model){<tr><td class="fw-semibold">@m.Estudiante?.NombreCompleto</td><td>@m.Estudiante?.Dni</td><td>@m.Curso?.Nombre</td><td>@m.Fecha.ToString("dd/MM/yyyy HH:mm")</td><td><span class="status">@m.Estado</span></td></tr>}
+@if(!Model.Any()){<tr><td colspan="5" class="text-center text-muted py-4">No se encontraron matrículas.</td></tr>}
+</tbody></table></div>

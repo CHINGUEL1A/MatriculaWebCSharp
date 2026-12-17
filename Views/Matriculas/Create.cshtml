@@ -1,0 +1,7 @@
+@model Matricula
+@{ ViewData["Title"] = "Registrar matrícula"; }
+<div class="form-wrap"><span class="eyebrow">NUEVA OPERACIÓN</span><h2>Registrar matrícula</h2><p class="text-muted">Selecciona al estudiante y el curso correspondiente.</p>
+<form asp-action="Create" method="post"><div asp-validation-summary="All" class="text-danger mb-3"></div>
+<div class="mb-3"><label asp-for="EstudianteId" class="form-label"></label><select asp-for="EstudianteId" asp-items="ViewBag.Estudiantes" class="form-select"><option value="">Seleccionar estudiante...</option></select></div>
+<div class="mb-3"><label asp-for="CursoId" class="form-label"></label><select asp-for="CursoId" asp-items="ViewBag.Cursos" class="form-select"><option value="">Seleccionar curso...</option></select></div>
+<div class="d-flex gap-2"><button class="btn btn-primary">Confirmar matrícula</button><a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a></div></form></div>
